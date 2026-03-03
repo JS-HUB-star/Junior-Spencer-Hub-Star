@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+    
+    <link rel="manifest" href="data:application/manifest+json,{'name':'Hub Star','short_name':'HubStar','start_url':'.','display':'standalone','background_color':'#000','theme_color':'#ff0000','icons':[{'src':'data:image/svg+xml;utf8,<svg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 100 100%27><rect width=%27100%27 height=%27100%27 rx=%2720%27 fill=%27black%27/><path d=%27M50 15 L58 35 L80 35 L62 48 L70 70 L50 58 L30 70 L38 48 L20 35 L42 35 Z%27 fill=%27none%27 stroke=%27red%27 stroke-width=%273%27/><text y=%2755%25%27 x=%2750%25%27 text-anchor=%27middle%27 font-family=%27Arial%27 font-size=%2720%27 fill=%27white%27 font-weight=%27bold%27>JS</text><text y=%2785%27 x=%2750%27 text-anchor=%27middle%27 font-family=%27Arial%27 font-size=%278%27 fill=%27white%27>HUB STAR</text></svg>','sizes':'192x192','type':'image/svg+xml'}]}">
+    
+    <title>Junior Spencer Hub Star</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+
+    <style>
+        :root { --bg: #000; --accent: #ff0000; --panel: #111; --gold: #ffcc00; }
+        body { background: #1a1a1a; color: #fff; font-family: 'Arial', sans-serif; margin: 0; display: flex; justify-content: center; }
+        .app { width: 100%; max-width: 400px; height: 100vh; background: var(--bg); display: flex; flex-direction: column; }
+        .header { padding: 40px 20px 20px; text-align: center; border-bottom: 2px solid var(--accent); }
+        .header h1 { font-size: 1.3rem; margin: 0; letter-spacing: 2px; }
+        .header span { color: var(--accent); font-size: 0.8rem; font-weight: bold; }
+        .content { flex: 1; overflow-y: auto; padding: 15px; scrollbar-width: none; }
+        .card { background: var(--panel); border-radius: 12px; padding: 15px; margin-bottom: 15px; border: 1px solid #222; }
+        .label { font-size: 0.65rem; color: var(--gold); text-transform: uppercase; margin-bottom: 8px; display: block; font-weight: bold; }
+        input, select { width: 100%; background: #1a1a1a; border: 1px solid #333; color: #fff; padding: 12px; border-radius: 8px; font-size: 0.95rem; margin-bottom: 10px; box-sizing: border-box; }
+        .list { height: 160px !important; }
+        .guide { display: none; background: #300; color: #ffbaba; padding: 12px; border-radius: 6px; font-size: 0.85rem; border-left: 4px solid var(--accent); line-height: 1.4; }
+        .btn { width: 100%; padding: 16px; border: none; border-radius: 10px; font-weight: bold; text-transform: uppercase; cursor: pointer; margin-top: 10px; }
+        .btn-log { background: #0066ff; color: #fff; }
+        .btn-pdf { background: var(--accent); color: #fff; }
+        .footer { padding: 15px; text-align: center; font-size: 0.7rem; color: #444; border-top: 1px solid #222; }
+        .entry { background: #181818; padding: 10px; border-radius: 6px; margin-top: 8px; font-size: 0.75rem; border-bottom: 1px solid #333; }
+    </style>
+</head>
+<body>
+
+<div class="app">
+    <div class="header">
+        <h1>FIRE-LINK PRO</h1>
+        <span>JUNIOR SPENCER HUB STAR</span>
+    </div>
+
+    <div class="content">
+        <div class="card">
+            <span class="label">1. System Brand</span>
+            <input type="text" id="bIn" placeholder="Search (Aritech, Shield...)" onkeyup="box('bIn','bSel')">
+            <select id="bSel" size="5" class="list">
+                <option>Advanced Detection</option><option>Apollo</option><option>Aritech</option><option>Asenware</option>
+                <option>Bosch</option><option>Caddx</option><option>Context</option><option>Cooper</option>
+                <option>C-Tech</option><option>Daitem</option><option>Dicon</option><option>Eclipse</option>
+                <option>Edwards</option><option>Fike</option><option>Fire-Lite</option><option>Gent</option>
+                <option>Gill</option><option>GST</option><option>Hills</option><option>Hochiki</option>
+                <option>Honeywell</option><option>I-ON</option><option>Interlogix</option><option>JB-QB-D</option>
+                <option>JB-QB-M</option><option>JB-QB-QMK</option><option>Johnson Controls</option><option>Kidde</option>
+                <option>Lars</option><option>LifeControl</option><option>Menvier / Eaton</option><option>Menvier MF200</option>
+                <option>Menvier MF300</option><option>Mircom</option><option>Morley-IAS (DX/ZX)</option><option>Napco</option>
+                <option>Notifier</option><option>Paradox</option><option>Potter</option><option>Pyran</option>
+                <option>Pyramid</option><option>Pyro</option><option>Quell</option><option>Radionics</option>
+                <option>Robertson</option><option>Satel</option><option>Shield</option><option>Silent Knight</option>
+                <option>Siemens</option><option>Simplex</option><option>Sloane</option><option>Spectrum</option>
+                <option>SPS</option><option>Stent</option><option>System Sensor</option><option>Tandem</option>
+                <option>Texecom</option><option>Tyco</option><option>Urmet</option><option>Vanderbilt</option>
+                <option>Veris</option><option>Veritech</option><option>Vimpex</option><option>Vision</option>
+                <option>Visonic</option><option>Vitek</option><option>WatchGuard</option><option>Xtralis</option>
+                <option>Yokogawa</option><option>Ziton</option><option>Zeta</option>
+            </select>
+        </div>
+
+        <div class="card">
+            <span class="label">2. Diagnostic Engine</span>
+            <input type="text" id="fIn" placeholder="Search Fault (Ground, Poll...)" onkeyup="box('fIn','fSel')">
+            <select id="fSel" size="5" class="list" onchange="run()">
+                <option value="power">Power</option><option value="comms">Comms</option><option value="ground">Ground / Earth</option>
+                <option value="overV">Over Voltage</option><option value="highR">High Resistance</option><option value="underV">Under Voltage</option>
+                <option value="revP">Reverse Polarity</option><option value="inter">Intermittent</option><option value="drift">Drift</option>
+                <option value="contam">Contamination</option><option value="mech">Mechanical</option><option value="wire">Wiring</option>
+                <option value="config">Configuration</option><option value="firm">Firmware</option><option value="hard">Hardware</option>
+                <option value="soft">Software</option><option value="net">Network</option><option value="db">Database</option>
+                <option value="cal">Calibration</option><option value="sens">Sensitivity</option><option value="align">Alignment</option>
+                <option value="sigL">Signal Loss</option><option value="interf">Interference</option><option value="test">Testing</option>
+                <option value="upgr">Upgrade</option><option value="retire">Retirement</option><option value="obsol">Obsolescence</option>
+                <option value="compl">Compliance</option><option value="secu">Security</option><option value="priv">Privacy</option>
+                <option value="dataP">Data Protection</option><option value="audit">Audit</option><option value="insp">Inspection</option>
+                <option value="cert">Certification</option><option value="poll">Polling</option><option value="timeO">Time Out</option>
+                <option value="batt">Battery</option><option value="char">Charger</option><option value="reset">Reset</option>
+                <option value="load">Load</option><option value="short">Short Circuit</option>
+            </select>
+            <div id="res" class="guide"></div>
+        </div>
+
+        <div class="card">
+            <span class="label">3. Audit Entry</span>
+            <input type="text" id="note" placeholder="Note (e.g. L1 A10 Faulty)">
+            <button class="btn btn-log" onclick="add()">COMMIT NOTE</button>
+        </div>
+
+        <div id="logs"></div>
+        <button class="btn btn-pdf" onclick="pdf()">EXPORT REPORT</button>
+    </div>
+
+    <div class="footer">JUNIOR SPENCER HUB STAR</div>
+</div>
+
+<script>
+    function box(i, s) {
+        let v = document.getElementById(i).value.toUpperCase();
+        let o = document.getElementById(s).getElementsByTagName('option');
+        for (let x of o) x.style.display = x.text.toUpperCase().includes(v) ? "" : "none";
+    }
+
+    function run() {
+        const f = document.getElementById('fSel').value;
+        const r = document.getElementById('res');
+        const d = {
+            "power": "Check loop V. Ensure PSU is 24-28V DC.", "comms": "Serial failure. Check for induced noise.",
+            "ground": "Earth leak. Split loop to isolate grounded leg.", "overV": "Output > 30V. Check regulator board.",
+            "highR": "Loose terminal. Check loop resistance.", "underV": "Volt drop. Check battery or cable run.",
+            "revP": "Inverted +/-. Check device base wiring.", "inter": "Moisture or loose wire. Check J-Boxes.",
+            "drift": "Sensor aging. Clean chamber or replace head.", "contam": "Dust level high. Vacuum or replace head.",
+            "mech": "Broken MCP glass or housing damage.", "wire": "Non-fire cable used. Ensure shield is continuous.",
+            "config": "Type mismatch. Check address vs panel map.", "firm": "Update panel firmware for this device.",
+            "hard": "Board failure. Replace device.", "soft": "Logic crash. Hard power reset the panel.",
+            "net": "Inter-panel link open. Check network cards.", "db": "Data corrupt. Re-upload site file.",
+            "cal": "ADC error. Recalibrate head or replace.", "sens": "Adjust Day/Night sensitivity thresholds.",
+            "align": "Beam/VAD off-axis. Re-align with laser.", "sigL": "Wireless signal low. Move expander closer.",
+            "interf": "Electronic noise. Isolate loop cables.", "test": "Functional test failure. No response.",
+            "upgr": "System end-of-life. Migration advised.", "retire": "10-year limit reached. Replace head.",
+            "obsol": "Parts discontinued. Check legacy stock.", "compl": "Coverage gap. BS5839 violation detected.",
+            "secu": "Tamper alarm or code lock-out.", "priv": "Log memory full. Data clear needed.",
+            "dataP": "Backup failure. Check SD card/Memory.", "audit": "Physical head found not on panel map.",
+            "insp": "Visual failure. Label or caps missing.", "cert": "Certification expired. Full test due.",
+            "poll": "Device missing. Check loop power/base.", "timeO": "Loop overloaded. Reduce device count.",
+            "batt": "Battery resistance high. Replace 12V cells.", "char": "Charger fail. Check mains fuse.",
+            "reset": "Fault remains. Resolve ground/short first.", "load": "Current too high. Split loop device load.",
+            "short": "Cable shorted. Use isolators to locate."
+        };
+        r.innerHTML = `<strong>HUB STAR GUIDE:</strong><br>${d[f]}`; r.style.display = "block";
+    }
+
+    function add() {
+        const n = document.getElementById('note').value; if(!n) return;
+        const e = document.createElement('div'); e.className = 'entry';
+        e.innerHTML = `<strong>${new Date().toLocaleTimeString()}</strong>: ${n}`;
+        document.getElementById('logs').prepend(e); document.getElementById('note').value = "";
+    }
+
+    function pdf() {
+        const el = document.createElement('div'); el.style.padding = "40px";
+        el.innerHTML = `<h2 style="color:red">HUB STAR REPORT</h2><p>Engineer: Junior Spencer</p><hr>${document.getElementById('logs').innerHTML}`;
+        html2pdf().from(el).save('HubStar_Report.pdf');
+    }
+</script>
+</body>
+</html>
